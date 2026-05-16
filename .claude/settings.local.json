@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Stop-Process -Id 41340 -Force)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue)",
+      "PowerShell(netstat -ano)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8080/api/health\" -UseBasicParsing -TimeoutSec 8 -ErrorAction SilentlyContinue)"
+    ]
+  }
+}

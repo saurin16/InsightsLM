@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      GCP_PROJECT_ID: ${GCP_PROJECT_ID}
+      GCP_REGION: ${GCP_REGION:-us-central1}
+      GCS_BUCKET_NAME: ${GCS_BUCKET_NAME}
+      VECTOR_SEARCH_INDEX_ID: ${VECTOR_SEARCH_INDEX_ID}
+      VECTOR_SEARCH_ENDPOINT_ID: ${VECTOR_SEARCH_ENDPOINT_ID}
+      VECTOR_SEARCH_DEPLOYED_INDEX_ID: ${VECTOR_SEARCH_DEPLOYED_INDEX_ID:-${VECTOR_SEARCH_INDEX_ID}}
+      FIRESTORE_COLLECTION: ${FIRESTORE_COLLECTION:-insightslm_sessions}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:8081
+      ALLOW_DEV_AUTH: ${ALLOW_DEV_AUTH:-true}
+    volumes:
+      - ${APPDATA}/gcloud:/root/.config/gcloud:ro
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8080
+    ports:
+      - "8081:8080"
+    depends_on:
+      - backend
+
